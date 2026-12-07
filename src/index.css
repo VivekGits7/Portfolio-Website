@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --ink: #000000;
+  --ink2: #5c5c5c;
+  --rule: #e4e4e4;
+  --wash: #f3f3f3;
+  --ox: #6e0f22;
+  --band: #2b070e;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink2);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-ox: var(--ox);
+  --color-band: var(--band);
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: var(--ox);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ox);
+    outline-offset: 3px;
+  }
+}
+
+/* Display type: tight like the reference */
+.display {
+  font-weight: 620;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+/* Stack accordion: plus turns to minus, body eases open where supported */
+.acc summary {
+  list-style: none;
+}
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+.acc .sign::before,
+.acc .sign::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: rotate 0.3s ease;
+}
+.acc .sign::after {
+  rotate: 90deg;
+}
+.acc[open] .sign::after {
+  rotate: 0deg;
+}
+.acc::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+.acc[open]::details-content {
+  block-size: auto;
+}
+:root {
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc::details-content,
+  .acc .sign::after {
+    transition: none;
+  }
+}
+
+/* Page column */
+@utility wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+}
+
+/* Name fills the column: "Vishwakarma" alone on phones (5.7em), full name on one line from md (about 8.1em) */
+.name-size {
+  font-size: calc((100vw - 48px) / 5.7);
+  @media (width >= 48rem) {
+    font-size: min((100vw - 80px) / 8.25, 136px);
+  }
+}
+
+/* Work panels: Glider's 16px frame grid, fading toward the copy */
+.panel-grid {
+  background-image: linear-gradient(rgb(0 0 0 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
