@@ -1,9 +1,9 @@
 import { person } from '@/data/site';
 
 const links = [
-  ['Work', '/#work'],
-  ['Experience', '/#experience'],
-  ['Stack', '/#stack'],
+  ['Work', '/#built'],
+  ['Journey', '/#journey'],
+  ['Story', '/#chapters'],
 ] as const;
 
 export function Header() {

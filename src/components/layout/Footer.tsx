@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { person } from '@/data/site';
 
 const cols = [
-  ['On this page', [['Work', '/#work'], ['Experience', '/#experience'], ['Stack', '/#stack']]],
+  ['On the home page', [['Work', '/#built'], ['Journey', '/#journey'], ['Story', '/#chapters']]],
   ['Elsewhere', [['GitHub', person.github], ['LinkedIn', person.linkedin]]],
   ['Live products', [['Kalaax', 'https://kalaax.com/en'], ['Parakh AI', 'https://www.parakh-ai.com'], ['Mentify AI', 'https://www.mentify-ai.com']]],
 ] as const;

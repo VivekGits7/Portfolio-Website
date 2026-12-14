@@ -12,7 +12,7 @@ export function ProjectPage({ p }: { p: Project }) {
   return (
     <article aria-labelledby="project-h">
       <div className="wrap pt-6 md:pt-10">
-        <a data-intro="copy" href="/#work" className="inline-flex items-center gap-1.5 text-[13px] text-ink-2 hover:text-ink">
+        <a data-intro="copy" href="/#built" className="inline-flex items-center gap-1.5 text-[13px] text-ink-2 hover:text-ink">
           <ArrowLeft aria-hidden className="size-3.5" />
           All work
         </a>

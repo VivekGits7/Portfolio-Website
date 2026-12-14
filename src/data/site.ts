@@ -164,38 +164,3 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-export const experience = [
-  {
-    title: 'Kuberya AI Solutions',
-    role: 'Backend Engineer & Tech Lead',
-    when: 'Sep 2025 to now, Jabalpur',
-    body: 'Joined as a backend developer and was promoted to tech lead six months later. I design FastAPI backends with LLMs on top for clients in India, Germany, Egypt and the UAE, and mentor engineers and interns on AI work and code reviews.',
-    list: ['Multi-agent systems', 'RAG and multilingual search', 'Voice and WhatsApp agents', 'Payments, payouts and invoices', 'Code reviews and mentoring'],
-  },
-  {
-    title: 'HulkHire Tech',
-    role: 'Java Developer Trainee',
-    when: 'Aug to Sep 2025, Hyderabad',
-    body: 'Built Stripe payment microservices on AWS with Java and Spring Boot.',
-    list: ['Spring Boot', 'Stripe payments', 'AWS', 'Microservices'],
-  },
-  {
-    title: 'B.Tech, Electronics & Communication',
-    role: 'Baderia Global Institute of Engineering and Management',
-    when: '2021 to 2025, Jabalpur',
-    body: 'Since graduating I keep learning in public: agentic AI and agent skills now, machine learning next.',
-    list: ['Agentic AI, Andrew Ng', 'Agent Skills and Tools, Anthropic', 'ML Specialization, in progress'],
-  },
-];
-
-export const stack = [
-  ['Agents and LLMs', 'Multi-agent orchestration, RAG, fine-tuning, tools, memory, MCP, agent-to-agent. OpenAI, Gemini and Anthropic models. LangChain, LangGraph, LlamaIndex, LangMem.'],
-  ['Voice and multimodal', 'Realtime streaming, speech-to-text to LLM to text-to-speech pipelines, FFmpeg, image and video generation.'],
-  ['LLMOps', 'Guardrails, prompt caching, cost and latency tuning, prompt-injection defense, evals with DeepEval, tracing with Langfuse.'],
-  ['Backend', 'Python, FastAPI, Pydantic, Pytest, REST, WebSockets, webhooks, Kafka, schedulers, n8n, Meta apps. Java with Spring Boot.'],
-  ['Data and search', 'PostgreSQL, pgvector, MySQL, MongoDB, Elasticsearch, Redis.'],
-  ['Cloud and DevOps', 'AWS (EC2, RDS, S3, Secrets Manager, CloudWatch), Docker, CI/CD, Caddy, Vercel. Grafana, Loki, Prometheus, Jaeger.'],
-  ['Security', 'JWT, OAuth2, RBAC, HMAC webhook checks, rate limiting, secrets management, encryption.'],
-  ['Frontend', 'React, Next.js, TypeScript, Tailwind CSS.'],
-] as const;

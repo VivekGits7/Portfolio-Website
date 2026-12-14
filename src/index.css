@@ -8,6 +8,10 @@
   --wash: #f3f3f3;
   --ox: #6e0f22;
   --band: #2b070e;
+  /* Home page story palette, sampled from the reference */
+  --sheet: #e8e5dc;
+  --brand: #ea3120;
+  --cream: #f3efe6;
 }
 
 @theme inline {
@@ -18,7 +22,12 @@
   --color-wash: var(--wash);
   --color-ox: var(--ox);
   --color-band: var(--band);
+  --color-sheet: var(--sheet);
+  --color-brand: var(--brand);
+  --color-cream: var(--cream);
   --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-serif: Georgia, 'Times New Roman', serif;
 }
 
 @layer base {
@@ -26,6 +35,11 @@
     background: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
+    /* The native scrollbar is replaced by the slim ScrollBar indicator */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   body {
     font-family: var(--font-sans);

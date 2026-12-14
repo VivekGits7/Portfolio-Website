@@ -4,10 +4,8 @@ import { ScrollTrigger } from '@/lib/gsap';
 import { useSiteMotion } from '@/hooks/useSiteMotion';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/home/Hero';
-import { Work } from '@/components/home/Work';
-import { Experience } from '@/components/home/Experience';
-import { Stack } from '@/components/home/Stack';
+import { ScrollBar } from '@/components/layout/ScrollBar';
+import { Home } from '@/components/home/Home';
 import { ProjectPage } from '@/components/project/ProjectPage';
 import { projects } from '@/data/site';
 
@@ -26,23 +24,12 @@ function Page() {
   useSiteMotion(root);
   return (
     <div ref={root}>
-      <a href={project ? '#main' : '#work'} className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+      <a href={project ? '#main' : '#built'} className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
         {project ? 'Skip to content' : 'Skip to work'}
       </a>
-      <Header />
-      <main id="main">
-        {project ? (
-          <ProjectPage p={project} />
-        ) : (
-          <>
-            <Hero />
-            <Work />
-            <Experience />
-            <Stack />
-          </>
-        )}
-      </main>
-      <Footer />
+      {project && <Header />}
+      <main id="main">{project ? <ProjectPage p={project} /> : <Home />}</main>
+      {project && <Footer />}
     </div>
   );
 }
@@ -52,6 +39,7 @@ export default function App() {
   return (
     <ReactLenis root options={{ lerp: 0.1, anchors: true, smoothWheel: !reduce }}>
       <LenisSync />
+      <ScrollBar />
       <Page />
     </ReactLenis>
   );
